@@ -65,6 +65,7 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 - Device Simulation
 - Hide My Emulator (add-on): running HideMyAndroid on an Android emulator? Target apps see a real phone instead
 - Hide My Contacts (add-on): Keep your real contacts, call log and calendar away from the apps in a profile. Each profile shows them either nothing at all, or its own realistic set: names and phone numbers from the profile's country, a call history that grows day by day, and everyday calendar events. Your real data stays on the phone untouched, and nothing the apps write reaches it. Available as an add-on; works with a Free account.
+- Separate storage: Give each profile its own storage. Apps in the profile keep their photos, downloads and other files there, and no longer see files from your other profiles or your real files. Your real files stay untouched. Premium; needs Android 11 or newer and Proteus v1.1 or newer.
 - Profile-Based System
 - Backup & Restore app's data
 - Cloud Profiles (Premium add-on): move profiles between phones. Back up any or all profiles with their app data, encrypted on your phone with your own password before upload, then restore them on your other phones
@@ -109,6 +110,7 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 | Spoof app identity                                |          |           ✅           |
 | Virtual Gmail accounts per profile                |          |           ✅           |
 | Virtual account isolation per profile             |          |           ✅           |
+| Separate storage per profile (Android 11+)        |          |           ✅           |
 | Simulate accelerometer sensor data                |          |           ✅           |
 | Simulate gyroscope sensor data                    |          |           ✅           |
 | Simulate light sensor data                        |          |           ✅           |
@@ -208,6 +210,7 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 - 设备模拟
 - Hide My Emulator（附加功能）：在 Android 模拟器上运行 HideMyAndroid？让目标应用看到真机而不是模拟器
 - Hide My Contacts（附加功能）：让配置文件中的应用接触不到您真实的联系人、通话记录和日历。每个配置文件向这些应用显示的要么是一片空白，要么是它自己的一套逼真数据：来自配置文件所在国家的姓名和电话号码、逐日增长的通话记录，以及日常的日历事件。您的真实数据原封不动地保留在手机上，应用写入的任何内容都不会进入其中。以附加功能形式提供；免费账号即可使用。
+- 独立存储：为每个配置文件提供独立的存储空间。配置文件中的应用会把照片、下载内容和其他文件保存在其中，不再看到其他配置文件的文件或您的真实文件。您的真实文件不受影响。Premium 功能；需要 Android 11 及以上版本和 Proteus v1.1 或更高版本。
 - 基于配置文件的系统
 - 备份与恢复应用数据
 - Cloud Profiles（Premium 附加功能）：在手机之间迁移配置文件。将部分或全部配置文件（包括已保存的应用数据）备份到云端，上传前会在您的手机上用您自己设置的密码加密，之后可在您的其他手机上恢复
@@ -252,6 +255,7 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 | 伪装应用身份                                       |        |       ✅       |
 | 每个配置文件使用虚拟 Gmail 账号                    |        |       ✅       |
 | 每个配置文件的虚拟账号隔离                         |        |       ✅       |
+| 每个配置文件的独立存储（Android 11+）              |        |       ✅       |
 | 模拟加速度传感器数据                               |        |       ✅       |
 | 模拟陀螺仪传感器数据                               |        |       ✅       |
 | 模拟光线传感器数据                                |        |       ✅       |
@@ -351,6 +355,7 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Симуляция устройства
 - Hide My Emulator (дополнение): запускаете HideMyAndroid на Android-эмуляторе? Целевые приложения видят настоящий телефон вместо эмулятора
 - Hide My Contacts (дополнение): Держите настоящие контакты, журнал звонков и календарь подальше от приложений в профиле. Каждый профиль показывает им либо ничего, либо собственный реалистичный набор: имена и номера телефонов из страны профиля, историю звонков, которая пополняется день за днём, и обычные события календаря. Ваши настоящие данные остаются на телефоне нетронутыми, и ничто из того, что записывают приложения, в них не попадает. Доступно как дополнение; работает с бесплатным аккаунтом.
+- Отдельное хранилище: Дайте каждому профилю собственное хранилище. Приложения профиля хранят в нём фото, загрузки и другие файлы и больше не видят файлы других профилей и ваши настоящие файлы. Ваши настоящие файлы остаются нетронутыми. Доступно в Premium; требуется Android 11 или новее и Proteus v1.1 или новее.
 - Система на основе профилей
 - Резервное копирование и восстановление данных приложений
 - Cloud Profiles (Premium-дополнение): переносите профили между телефонами. Сохраняйте в облако любые или все профили вместе с сохранёнными данными приложений: они шифруются на вашем телефоне вашим собственным паролем ещё до загрузки. Затем восстанавливайте их на других своих телефонах
@@ -395,6 +400,7 @@ HideMyAndroid — это модуль Android, ориентированный н
 | Подмена идентичности приложения                                   |           |         ✅         |
 | Виртуальные аккаунты Gmail для каждого профиля                    |           |         ✅         |
 | Изоляция виртуальных аккаунтов для каждого профиля                |           |         ✅         |
+| Отдельное хранилище для каждого профиля (Android 11+)             |           |         ✅         |
 | Симуляция данных акселерометра                                    |           |         ✅         |
 | Симуляция данных гироскопа                                        |           |         ✅         |
 | Симуляция данных датчика освещённости                             |           |         ✅         |
@@ -494,6 +500,7 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 - Simulasi Perangkat
 - Hide My Emulator (add-on): menjalankan HideMyAndroid di emulator Android? Aplikasi target melihat ponsel asli, bukan emulator
 - Hide My Contacts (add-on): Jauhkan kontak, log panggilan, dan kalender asli Anda dari aplikasi di dalam profil. Setiap profil menampilkan kepada aplikasi tersebut kosong sama sekali, atau kumpulan data realistisnya sendiri: nama dan nomor telepon dari negara profil, riwayat panggilan yang bertambah hari demi hari, dan acara kalender sehari-hari. Data asli Anda tetap utuh di ponsel, dan apa pun yang ditulis aplikasi tidak pernah sampai ke data tersebut. Tersedia sebagai add-on; berfungsi dengan akun gratis.
+- Penyimpanan terpisah: Berikan setiap profil penyimpanannya sendiri. Aplikasi di dalam profil menyimpan foto, unduhan, dan file lainnya di sana, dan tidak lagi melihat file dari profil lain atau file asli Anda. File asli Anda tetap utuh. Fitur Premium; memerlukan Android 11 ke atas dan Proteus v1.1 atau yang lebih baru.
 - Sistem Berbasis Profil
 - Pencadangan & Pemulihan data aplikasi
 - Cloud Profiles (add-on Premium): pindahkan profil antar ponsel. Cadangkan sebagian atau semua profil, termasuk data aplikasi yang tersimpan, ke cloud. Data dienkripsi di ponsel Anda dengan kata sandi Anda sendiri sebelum diunggah, lalu bisa dipulihkan di ponsel Anda yang lain
@@ -538,6 +545,7 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 | Memalsukan identitas aplikasi                          |          |          ✅          |
 | Akun Gmail virtual per profil                          |          |          ✅          |
 | Isolasi akun virtual per profil                        |          |          ✅          |
+| Penyimpanan terpisah untuk setiap profil (Android 11+) |          |          ✅          |
 | Simulasikan data sensor akselerometer                  |          |          ✅          |
 | Simulasikan data sensor giroskop                       |          |          ✅          |
 | Simulasikan data sensor cahaya                         |          |          ✅          |
@@ -637,6 +645,7 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 - Device Simulation
 - Hide My Emulator (add-on): HideMyAndroid ko Android emulator par chala rahe hain? Target apps ko emulator ki jagah asli phone dikhta hai
 - Hide My Contacts (add-on): Apne asli contacts, call log aur calendar ko profile ke apps se door rakhein. Har profile unhe ya to kuch bhi nahi dikhata, ya apna khud ka realistic set: profile ke desh ke naam aur phone numbers, din-ba-din badhti call history, aur rozmarra ke calendar events. Aapka asli data phone par jaisa hai waisa hi rehta hai, aur apps jo kuch likhte hain woh us tak nahi pahunchta. Add-on ke roop mein available; Free account ke saath kaam karta hai.
+- Alag storage: Har profile ko uska apna alag storage dein. Profile ke apps apni photos, downloads aur baaki files wahin rakhte hain, aur unhein doosre profiles ki files ya aapki asli files nahi dikhtin. Aapki asli files jaisi hain waisi rehti hain. Premium feature; Android 11 ya usse naya aur Proteus v1.1 ya usse naya zaroori hai.
 - Profile-Based System
 - App data ka Backup aur Restore
 - Cloud Profiles (Premium add-on): profiles ko phones ke beech le jayein. Kuch ya saare profiles ka, unke saved app data ke saath, cloud par backup lein. Upload se pehle yeh aapke phone par hi aapke apne password se encrypt hota hai, phir aap ise apne doosre phones par restore kar sakte hain
@@ -681,6 +690,7 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 | App identity spoof karein                                  |          |           ✅           |
 | Gmail Accounts spoof karein                                |          |           ✅           |
 | Har profile ke liye virtual account isolation              |          |           ✅           |
+| Har profile ke liye Alag storage (Android 11+)             |          |           ✅           |
 | Accelerometer sensor data simulate karein                  |          |           ✅           |
 | Gyroscope sensor data simulate karein                      |          |           ✅           |
 | Light sensor data simulate karein                          |          |           ✅           |
@@ -780,6 +790,7 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 - Simulation d'appareil
 - Hide My Emulator (module) : vous utilisez HideMyAndroid sur un émulateur Android ? Les applications ciblées voient un vrai téléphone au lieu d'un émulateur
 - Hide My Contacts (module) : Gardez vos vrais contacts, votre journal d'appels et votre agenda hors de portée des applications d'un profil. Chaque profil leur montre soit rien du tout, soit son propre jeu de données réaliste : des noms et numéros de téléphone du pays du profil, un historique d'appels qui s'étoffe jour après jour et des événements d'agenda du quotidien. Vos vraies données restent intactes sur le téléphone, et rien de ce que les applications écrivent ne les atteint. Disponible en tant que module ; fonctionne avec un compte Free.
+- Stockage séparé : Donnez à chaque profil son propre stockage. Les applications du profil y conservent leurs photos, téléchargements et autres fichiers, et ne voient plus les fichiers de vos autres profils ni vos vrais fichiers. Vos vrais fichiers restent intacts. Fonction Premium ; nécessite Android 11 ou plus récent et Proteus v1.1 ou plus récent.
 - Système basé sur les profils
 - Sauvegarde et restauration des données d'applications
 - Cloud Profiles (module Premium) : déplacez vos profils d'un téléphone à l'autre. Sauvegardez dans le cloud certains ou tous vos profils, y compris les données d'applications enregistrées, chiffrés sur votre téléphone avec votre propre mot de passe avant l'envoi, puis restaurez-les sur vos autres téléphones
@@ -824,6 +835,7 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 | Falsifier l'identité des applications                      |          |          ✅          |
 | Falsifier les comptes Gmail                                |          |          ✅          |
 | Isolation des comptes virtuels par profil                  |          |          ✅          |
+| Stockage séparé pour chaque profil (Android 11+)           |          |          ✅          |
 | Simuler les données de l'accéléromètre                     |          |          ✅          |
 | Simuler les données du gyroscope                           |          |          ✅          |
 | Simuler les données du capteur de luminosité               |          |          ✅          |
