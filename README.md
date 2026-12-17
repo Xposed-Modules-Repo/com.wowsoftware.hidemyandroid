@@ -24,6 +24,7 @@ How to install: https://www.hidemyandroid.com/en/how-to-install/
 - Android 9.0+ (Pie or newer)
 - Rooted Android device
 - Properly working Xposed/LSPosed environment
+- NeoZygisk and Vector are required, Proteus is optional (some features need it).
 - If you are not familiar with Xposed modules, this project may not be suitable for your setup.
 
 ### How It Works
@@ -47,7 +48,7 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 - Spoof Nearby Bluetooth Devices
 - Block LAN Scan
 - Hide Developer Mode
-- Headless Mode (Developer Mode)
+- Headless Mode (control via ADB)
 - Spoof Play Store Installation
 - Spoof Timezone Based on IP
 - Spoof Region Based on IP
@@ -55,7 +56,6 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 - Spoof App Identity
 - Isolated Account Environment
 - Virtual Gmail Accounts Per Profile
-- Hide Installed Applications
 - Realistic Sensor Data: accelerometer, gyroscope, compass and motion fusion sensors all come from one simulated motion model, while the compass, barometer and light sensor follow the profile's location, altitude and local time, so cross-checks between sensors stay consistent.
   - Magnetometer: simulate a compass field matching the profile location and device orientation.
   - Motion fusion sensors: keep gravity, linear acceleration, rotation vector and orientation consistent with the simulated motion.
@@ -64,15 +64,20 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 - Spoof Device Uptime
 - Device Simulation
 - Hide My Emulator (add-on): running HideMyAndroid on an Android emulator? Target apps see a real phone instead
-- Hide My Contacts (add-on): Keep your real contacts, call log and calendar away from the apps in a profile. Each profile shows them either nothing at all, or its own realistic set: names and phone numbers from the profile's country, a call history that grows day by day, and everyday calendar events. Your real data stays on the phone untouched, and nothing the apps write reaches it. Available as an add-on; works with a Free account.
-- Separate storage: Give each profile its own storage. Apps in the profile keep their photos, downloads and other files there, and no longer see files from your other profiles or your real files. Your real files stay untouched. Premium; needs Android 11 or newer and Proteus v1.1 or newer.
+- Hide My Contacts (add-on): Keep your real contacts, call log, calendar and SMS away from the apps in a profile. Each profile shows them either nothing at all, or its own realistic set: names and phone numbers from the profile's country, a call history that grows day by day, and everyday calendar events. Your real data stays on the phone untouched, and nothing the apps write reaches it. Available as an add-on; works with a Free account.
+- Separate storage: Give each profile its own storage. Apps in the profile keep their photos, downloads and other files there, and no longer see files from your other profiles or your real files. Your real files stay untouched. Premium; needs Android 11 or newer and the Proteus module.
 - Profile-Based System
 - Backup & Restore app's data
+- Auto backup & restore: Turn it on for a profile and its apps are backed up when you switch away from it and restored when you switch back, so each profile keeps its own data for most apps.
 - Cloud Profiles (Premium add-on): move profiles between phones. Back up any or all profiles with their app data, encrypted on your phone with your own password before upload, then restore them on your other phones
 - Per-Profile Proxy (HTTP / SOCKS): each profile can use its own independent proxy configuration
+- Saved proxies: Save a proxy once and reuse it in any profile. Editing a saved proxy updates every profile that uses it.
+- Domain rules: Choose which domains go through your proxy and which connect directly. Rule sets can be shared between profiles, and a connection log shows each connection. Premium.
 - Hide Suspicious Keyboards
 - Virtual Default Keyboard Value
 - Many More Features
+
+To hide apps from other apps, use HMA-OSS alongside HideMyAndroid.
 
 ### Free vs Premium
 
@@ -83,18 +88,20 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 | Hide device identifiers                           | Partial  |          Full          |
 | Native-level (C/C++) protection                   | Partial  |           ✅           |
 | Backup & restore app data                         |    ✅    |           ✅           |
+| Auto backup & restore per profile                 |    ✅    |           ✅           |
 | Proxy per profile (HTTP / SOCKS)                  |    ✅    |           ✅           |
+| Saved proxies (reuse a proxy across profiles)     |    ✅    |           ✅           |
 | Hide active VPN from apps                         |    ✅    |           ✅           |
 | Spoof Wi-Fi SSID/BSSID                            |    ✅    |           ✅           |
 | Hide Developer Options state                      |    ✅    |           ✅           |
 | Spoof installer as Google Play                    |    ✅    |           ✅           |
-| Hide installed apps list                          |    ✅    |           ✅           |
 | Hide suspicious keyboards from enabled keyboard lists |    ✅    |           ✅           |
 | Virtual default keyboard value spoofing           |    ✅    |           ✅           |
 | Device Simulation                                 |    ✅    |           ✅           |
 | Hide My Emulator (for emulators)                  |  Add-on  |         Add-on         |
-| Hide My Contacts (contacts, call log, calendar)   |  Add-on  |         Add-on         |
+| Hide My Contacts (contacts, call log, calendar, SMS) |  Add-on  |         Add-on         |
 | Hide active proxy connection from apps            |          |           ✅           |
+| Domain rules (proxy or direct per domain)         |          |           ✅           |
 | Hide Root                                         |          |           ✅           |
 | Hide LSPosed                                      |          |           ✅           |
 | Browser Fingerprint                               |          |           ✅           |
@@ -119,7 +126,7 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 | Simulate barometer (air pressure) data            |          |           ✅           |
 | Match sensor list to the simulated device         |          |           ✅           |
 | Spoof device uptime                               |          |           ✅           |
-| Headless Mode (Developer Mode)                    |          |           ✅           |
+| Headless Mode (control via ADB)                   |          |           ✅           |
 | Backup & restore all profiles and app data (ZIP)  |          |           ✅           |
 | Cloud Profiles (move profiles between phones)     |          |         Add-on         |
 
@@ -169,6 +176,7 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 - Android 9.0+（Pie 或更高版本）
 - 已 Root 的 Android 设备
 - 可正常运行的 Xposed/LSPosed 环境
+- NeoZygisk 和 Vector 必须安装，Proteus 为可选项（部分功能需要它）。
 - 如果你不熟悉 Xposed 模块，本项目可能不适合你的设备环境。
 
 ### 工作机制
@@ -192,7 +200,7 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 - 伪造附近蓝牙设备
 - 阻止局域网扫描
 - 隐藏开发者模式状态
-- 无头模式（开发者模式）
+- Headless 模式（通过 ADB 控制）
 - 伪装为通过 Play 商店安装
 - 基于 IP 伪装时区
 - 基于 IP 伪装地区
@@ -200,7 +208,6 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 - 伪装应用身份
 - 账号隔离环境
 - 每个配置文件使用虚拟 Gmail 账号
-- 隐藏已安装应用列表
 - 拟真的传感器数据：加速度计、陀螺仪、磁力计和运动融合传感器均来自同一个模拟运动模型，而磁力计、气压计和光线传感器会跟随配置文件的位置、海拔和当地时间，使各传感器之间的交叉校验保持一致。
   - 磁力计：模拟与配置文件位置和设备朝向一致的指南针磁场。
   - 运动融合传感器：使重力、线性加速度、旋转矢量和方向与模拟运动保持一致。
@@ -208,16 +215,21 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
   - 传感器列表：让传感器列表及每个传感器的名称、厂商、量程和分辨率与模拟设备一致。
 - 伪装设备运行时间
 - 设备模拟
-- Hide My Emulator（附加功能）：在 Android 模拟器上运行 HideMyAndroid？让目标应用看到真机而不是模拟器
-- Hide My Contacts（附加功能）：让配置文件中的应用接触不到您真实的联系人、通话记录和日历。每个配置文件向这些应用显示的要么是一片空白，要么是它自己的一套逼真数据：来自配置文件所在国家的姓名和电话号码、逐日增长的通话记录，以及日常的日历事件。您的真实数据原封不动地保留在手机上，应用写入的任何内容都不会进入其中。以附加功能形式提供；免费账号即可使用。
-- 独立存储：为每个配置文件提供独立的存储空间。配置文件中的应用会把照片、下载内容和其他文件保存在其中，不再看到其他配置文件的文件或您的真实文件。您的真实文件不受影响。Premium 功能；需要 Android 11 及以上版本和 Proteus v1.1 或更高版本。
+- Hide My Emulator（附加组件）：在 Android 模拟器上运行 HideMyAndroid？让目标应用看到真机而不是模拟器
+- Hide My Contacts（附加组件）：让配置文件中的应用接触不到您真实的联系人、通话记录、日历和短信。每个配置文件向这些应用显示的要么是一片空白，要么是它自己的一套逼真数据：来自配置文件所在国家的姓名和电话号码、逐日增长的通话记录，以及日常的日历事件。您的真实数据原封不动地保留在手机上，应用写入的任何内容都不会进入其中。以附加组件形式提供；免费账号即可使用。
+- 独立存储：为每个配置文件提供独立的存储空间。配置文件中的应用会把照片、下载内容和其他文件保存在其中，不再看到其他配置文件的文件或您的真实文件。您的真实文件不受影响。Premium 功能；需要 Android 11 及以上版本和 Proteus 模块。
 - 基于配置文件的系统
 - 备份与恢复应用数据
-- Cloud Profiles（Premium 附加功能）：在手机之间迁移配置文件。将部分或全部配置文件（包括已保存的应用数据）备份到云端，上传前会在您的手机上用您自己设置的密码加密，之后可在您的其他手机上恢复
+- 自动备份与恢复：为配置文件开启后，切换离开时会备份其应用，切换回来时恢复，让每个配置文件为大多数应用保留各自的数据。
+- Cloud Profiles（Premium 附加组件）：在手机之间迁移配置文件。将部分或全部配置文件（包括已保存的应用数据）备份到云端，上传前会在您的手机上用您自己设置的密码加密，之后可在您的其他手机上恢复
 - 按配置文件设置代理（HTTP / SOCKS）：每个配置文件可使用独立代理配置
+- 已保存的代理：保存一次代理，即可在任意配置文件中重复使用。编辑已保存的代理后，所有使用它的配置文件都会同步更新。
+- 域名规则：选择哪些域名经过您的代理、哪些直连。规则集可在多个配置文件之间共用，连接日志会显示每个连接。Premium 功能。
 - 隐藏可疑键盘
 - 虚拟默认键盘值
 - 更多功能持续更新
+
+要对其他应用隐藏应用，请将 HMA-OSS 与 HideMyAndroid 搭配使用。
 
 ### 免费版 vs 高级版
 
@@ -228,18 +240,20 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 | 隐藏设备标识符                                     |  部分  |      完全      |
 | 原生层（C/C++）保护                                |  部分  |       ✅       |
 | 备份与恢复应用数据                                 |   ✅   |       ✅       |
+| 每个配置文件的自动备份与恢复                            |   ✅   |       ✅       |
 | 每个配置文件独立代理（HTTP / SOCKS）               |   ✅   |       ✅       |
+| 已保存的代理（可在多个配置文件间复用）                    |   ✅   |       ✅       |
 | 对应用隐藏当前 VPN 状态                            |   ✅   |       ✅       |
 | 伪装 Wi-Fi SSID/BSSID                              |   ✅   |       ✅       |
 | 隐藏开发者选项状态                                 |   ✅   |       ✅       |
 | 伪装安装来源为 Google Play                         |   ✅   |       ✅       |
-| 隐藏已安装应用列表                                 |   ✅   |       ✅       |
 | 在已启用键盘列表中隐藏可疑键盘                     |   ✅   |       ✅       |
 | 虚拟默认键盘值伪装                                 |   ✅   |       ✅       |
 | 设备模拟                                           |   ✅   |       ✅       |
-| Hide My Emulator（适用于模拟器）                   | 附加功能 |    附加功能    |
-| Hide My Contacts（联系人、通话记录、日历）         | 附加功能 |    附加功能    |
+| Hide My Emulator（适用于模拟器）                   | 附加组件 |    附加组件    |
+| Hide My Contacts（联系人、通话记录、日历、短信）      | 附加组件 |    附加组件    |
 | 对应用隐藏当前代理连接状态                         |        |       ✅       |
+| 域名规则（按域名选择代理或直连）                      |        |       ✅       |
 | 隐藏 Root                                          |        |       ✅       |
 | 隐藏 LSPosed                                       |        |       ✅       |
 | 浏览器指纹                                         |        |       ✅       |
@@ -264,9 +278,9 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 | 模拟气压计（气压）数据                             |        |       ✅       |
 | 传感器列表与模拟设备匹配                           |        |       ✅       |
 | 伪装设备运行时间                                   |        |       ✅       |
-| 无头模式（开发者模式）                             |        |       ✅       |
+| Headless 模式（通过 ADB 控制）                  |        |       ✅       |
 | 备份与恢复全部配置文件及应用数据（ZIP）            |        |       ✅       |
-| Cloud Profiles（在手机之间迁移配置文件）           |        |    附加功能    |
+| Cloud Profiles（在手机之间迁移配置文件）           |        |    附加组件    |
 
 位置、语言和时区 Hook 在代理提供地理位置信息时生效 — 也可使用您自行设置的自定义位置，无需代理。
 
@@ -314,6 +328,7 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Android 9.0+ (Pie или новее)
 - Android-устройство с root-доступом
 - Корректно работающая среда Xposed/LSPosed
+- NeoZygisk и Vector обязательны, Proteus необязателен (для некоторых функций он нужен).
 - Если вы не знакомы с модулями Xposed, этот проект может не подойти для вашей конфигурации.
 
 ### Как это работает
@@ -337,7 +352,7 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Подмена ближайших Bluetooth-устройств
 - Блокировка сканирования локальной сети
 - Скрытие режима разработчика
-- Headless-режим (Режим разработчика)
+- Headless-режим (управление через ADB)
 - Подмена факта установки через Play Маркет
 - Подмена часового пояса по IP
 - Подмена региона по IP
@@ -345,7 +360,6 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Подмена идентичности приложения
 - Изолированная среда для аккаунтов
 - Виртуальные аккаунты Gmail для каждого профиля
-- Скрытие списка установленных приложений
 - Реалистичные данные сенсоров: акселерометр, гироскоп, магнитометр и датчики слияния движения используют одну имитируемую модель движения, а магнитометр, барометр и датчик освещённости следуют местоположению, высоте и местному времени профиля, поэтому перекрёстные проверки между датчиками остаются согласованными.
   - Магнитометр: имитирует магнитное поле компаса по местоположению профиля и ориентации устройства.
   - Датчики слияния движения: согласует гравитацию, линейное ускорение, вектор вращения и ориентацию с имитируемым движением.
@@ -354,15 +368,20 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Подмена времени работы устройства
 - Симуляция устройства
 - Hide My Emulator (дополнение): запускаете HideMyAndroid на Android-эмуляторе? Целевые приложения видят настоящий телефон вместо эмулятора
-- Hide My Contacts (дополнение): Держите настоящие контакты, журнал звонков и календарь подальше от приложений в профиле. Каждый профиль показывает им либо ничего, либо собственный реалистичный набор: имена и номера телефонов из страны профиля, историю звонков, которая пополняется день за днём, и обычные события календаря. Ваши настоящие данные остаются на телефоне нетронутыми, и ничто из того, что записывают приложения, в них не попадает. Доступно как дополнение; работает с бесплатным аккаунтом.
-- Отдельное хранилище: Дайте каждому профилю собственное хранилище. Приложения профиля хранят в нём фото, загрузки и другие файлы и больше не видят файлы других профилей и ваши настоящие файлы. Ваши настоящие файлы остаются нетронутыми. Доступно в Premium; требуется Android 11 или новее и Proteus v1.1 или новее.
+- Hide My Contacts (дополнение): Держите настоящие контакты, журнал звонков, календарь и SMS подальше от приложений в профиле. Каждый профиль показывает им либо ничего, либо собственный реалистичный набор: имена и номера телефонов из страны профиля, историю звонков, которая пополняется день за днём, и обычные события календаря. Ваши настоящие данные остаются на телефоне нетронутыми, и ничто из того, что записывают приложения, в них не попадает. Доступно как дополнение; работает с бесплатным аккаунтом.
+- Отдельное хранилище: Дайте каждому профилю собственное хранилище. Приложения профиля хранят в нём фото, загрузки и другие файлы и больше не видят файлы других профилей и ваши настоящие файлы. Ваши настоящие файлы остаются нетронутыми. Доступно в Premium; требуется Android 11 или новее и модуль Proteus.
 - Система на основе профилей
 - Резервное копирование и восстановление данных приложений
+- Автоматическое резервное копирование и восстановление: Включите его для профиля: приложения профиля сохраняются в резервную копию, когда вы уходите из него, и восстанавливаются, когда вы возвращаетесь. Так у каждого профиля остаются свои данные для большинства приложений.
 - Cloud Profiles (Premium-дополнение): переносите профили между телефонами. Сохраняйте в облако любые или все профили вместе с сохранёнными данными приложений: они шифруются на вашем телефоне вашим собственным паролем ещё до загрузки. Затем восстанавливайте их на других своих телефонах
 - Прокси для каждого профиля (HTTP / SOCKS): каждый профиль может использовать собственную независимую конфигурацию прокси
+- Сохранённые прокси: Сохраните прокси один раз и используйте его в любом профиле. Если изменить сохранённый прокси, обновятся все профили, которые его используют.
+- Правила доменов: Выберите, какие домены идут через ваш прокси, а какие подключаются напрямую. Наборы правил можно использовать в нескольких профилях, а журнал соединений показывает каждое соединение. Доступно в Premium.
 - Скрытие подозрительных клавиатур
 - Виртуальное значение клавиатуры по умолчанию
 - И многие другие функции
+
+Чтобы скрыть приложения от других приложений, используйте HMA-OSS вместе с HideMyAndroid.
 
 ### Бесплатно vs Премиум
 
@@ -373,18 +392,20 @@ HideMyAndroid — это модуль Android, ориентированный н
 | Скрытие идентификаторов устройства                                | Ограниченно |       Полное       |
 | Защита на нативном уровне (C/C++)                                 | Ограниченно |         ✅         |
 | Резервное копирование и восстановление данных приложений          |    ✅     |         ✅         |
+| Автоматическое резервное копирование и восстановление для каждого профиля |    ✅     |         ✅         |
 | Прокси для каждого профиля (HTTP / SOCKS)                         |    ✅     |         ✅         |
+| Сохранённые прокси (один прокси для нескольких профилей)          |    ✅     |         ✅         |
 | Скрытие активного VPN от приложений                               |    ✅     |         ✅         |
 | Подмена Wi-Fi SSID/BSSID                                          |    ✅     |         ✅         |
 | Скрытие состояния «Параметры разработчика»                        |    ✅     |         ✅         |
 | Подмена установщика на Google Play                                |    ✅     |         ✅         |
-| Скрытие списка установленных приложений                           |    ✅     |         ✅         |
 | Скрытие подозрительных клавиатур из списка активных               |    ✅     |         ✅         |
 | Подмена виртуального значения клавиатуры по умолчанию             |    ✅     |         ✅         |
 | Симуляция устройства                                              |    ✅     |         ✅         |
 | Hide My Emulator (для эмуляторов)                                 | Дополнение |     Дополнение     |
-| Hide My Contacts (контакты, журнал звонков, календарь)            | Дополнение |     Дополнение     |
+| Hide My Contacts (контакты, журнал звонков, календарь, SMS)       | Дополнение |     Дополнение     |
 | Скрытие активного прокси-соединения от приложений                 |           |         ✅         |
+| Правила доменов (прокси или напрямую для каждого домена)          |           |         ✅         |
 | Скрытие Root                                                      |           |         ✅         |
 | Скрытие LSPosed                                                   |           |         ✅         |
 | Отпечаток браузера                                                |           |         ✅         |
@@ -409,7 +430,7 @@ HideMyAndroid — это модуль Android, ориентированный н
 | Симуляция данных барометра (атмосферное давление)                 |           |         ✅         |
 | Список датчиков как у симулируемого устройства                    |           |         ✅         |
 | Подмена времени работы устройства                                 |           |         ✅         |
-| Headless-режим (Режим разработчика)                               |           |         ✅         |
+| Headless-режим (управление через ADB)                             |           |         ✅         |
 | Бэкап и восстановление всех профилей и данных приложений (ZIP)    |           |         ✅         |
 | Cloud Profiles (перенос профилей между телефонами)                |           |     Дополнение     |
 
@@ -459,6 +480,7 @@ Cara instalasi: https://www.hidemyandroid.com/id/how-to-install/
 - Android 9.0+ (Pie atau lebih baru)
 - Perangkat Android yang sudah di-root
 - Lingkungan Xposed/LSPosed yang berfungsi dengan baik
+- NeoZygisk dan Vector wajib, Proteus opsional (beberapa fitur memerlukannya).
 - Jika Anda tidak terbiasa dengan modul Xposed, proyek ini mungkin tidak cocok untuk konfigurasi Anda.
 
 ### Cara Kerja
@@ -482,7 +504,7 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 - Memalsukan Perangkat Bluetooth di Sekitar
 - Blokir Pemindaian LAN
 - Sembunyikan Mode Pengembang
-- Mode Headless (Mode Pengembang)
+- Mode Headless (kontrol via ADB)
 - Memalsukan Instalasi dari Play Store
 - Memalsukan Zona Waktu Berdasarkan IP
 - Memalsukan Wilayah Berdasarkan IP
@@ -490,7 +512,6 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 - Memalsukan Identitas Aplikasi
 - Lingkungan Akun Terisolasi
 - Akun Gmail Virtual Per Profil
-- Sembunyikan Aplikasi Terpasang
 - Data Sensor Realistis: akselerometer, giroskop, magnetometer, dan sensor fusi gerak berasal dari satu model gerakan simulasi, sedangkan magnetometer, barometer, dan sensor cahaya mengikuti lokasi, ketinggian, dan waktu lokal profil, sehingga pemeriksaan silang antar sensor tetap konsisten.
   - Magnetometer: menyimulasikan medan kompas sesuai lokasi profil dan orientasi perangkat.
   - Sensor fusi gerak: menjaga gravitasi, akselerasi linear, rotation vector, dan orientasi konsisten dengan gerakan simulasi.
@@ -498,16 +519,21 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
   - Daftar sensor: membuat daftar sensor serta nama, vendor, jangkauan, dan resolusi tiap sensor sesuai perangkat simulasi.
 - Memalsukan Waktu Aktif Perangkat
 - Simulasi Perangkat
-- Hide My Emulator (add-on): menjalankan HideMyAndroid di emulator Android? Aplikasi target melihat ponsel asli, bukan emulator
-- Hide My Contacts (add-on): Jauhkan kontak, log panggilan, dan kalender asli Anda dari aplikasi di dalam profil. Setiap profil menampilkan kepada aplikasi tersebut kosong sama sekali, atau kumpulan data realistisnya sendiri: nama dan nomor telepon dari negara profil, riwayat panggilan yang bertambah hari demi hari, dan acara kalender sehari-hari. Data asli Anda tetap utuh di ponsel, dan apa pun yang ditulis aplikasi tidak pernah sampai ke data tersebut. Tersedia sebagai add-on; berfungsi dengan akun gratis.
-- Penyimpanan terpisah: Berikan setiap profil penyimpanannya sendiri. Aplikasi di dalam profil menyimpan foto, unduhan, dan file lainnya di sana, dan tidak lagi melihat file dari profil lain atau file asli Anda. File asli Anda tetap utuh. Fitur Premium; memerlukan Android 11 ke atas dan Proteus v1.1 atau yang lebih baru.
+- Hide My Emulator (addon): menjalankan HideMyAndroid di emulator Android? Aplikasi target melihat ponsel asli, bukan emulator
+- Hide My Contacts (addon): Jauhkan kontak, log panggilan, kalender, dan SMS asli Anda dari aplikasi di dalam profil. Setiap profil menampilkan kepada aplikasi tersebut kosong sama sekali, atau kumpulan data realistisnya sendiri: nama dan nomor telepon dari negara profil, riwayat panggilan yang bertambah hari demi hari, dan acara kalender sehari-hari. Data asli Anda tetap utuh di ponsel, dan apa pun yang ditulis aplikasi tidak pernah sampai ke data tersebut. Tersedia sebagai addon; berfungsi dengan akun gratis.
+- Penyimpanan terpisah: Berikan setiap profil penyimpanannya sendiri. Aplikasi di dalam profil menyimpan foto, unduhan, dan file lainnya di sana, dan tidak lagi melihat file dari profil lain atau file asli Anda. File asli Anda tetap utuh. Fitur Premium; memerlukan Android 11 ke atas dan modul Proteus.
 - Sistem Berbasis Profil
 - Pencadangan & Pemulihan data aplikasi
-- Cloud Profiles (add-on Premium): pindahkan profil antar ponsel. Cadangkan sebagian atau semua profil, termasuk data aplikasi yang tersimpan, ke cloud. Data dienkripsi di ponsel Anda dengan kata sandi Anda sendiri sebelum diunggah, lalu bisa dipulihkan di ponsel Anda yang lain
+- Cadangan & pemulihan otomatis: Aktifkan untuk sebuah profil: aplikasinya dicadangkan saat Anda beralih dari profil itu dan dipulihkan saat Anda kembali, sehingga setiap profil menyimpan datanya sendiri untuk sebagian besar aplikasi.
+- Cloud Profiles (addon Premium): pindahkan profil antar ponsel. Cadangkan sebagian atau semua profil, termasuk data aplikasi yang tersimpan, ke cloud. Data dienkripsi di ponsel Anda dengan kata sandi Anda sendiri sebelum diunggah, lalu bisa dipulihkan di ponsel Anda yang lain
 - Proxy Per Profil (HTTP / SOCKS): setiap profil dapat menggunakan konfigurasi proxy independennya sendiri
+- Proxy tersimpan: Simpan proxy sekali, lalu pakai di profil mana pun. Mengedit proxy tersimpan akan memperbarui semua profil yang memakainya.
+- Aturan domain: Pilih domain mana yang lewat proxy Anda dan mana yang terhubung langsung. Set aturan bisa dipakai bersama oleh beberapa profil, dan log koneksi menampilkan setiap koneksi. Fitur Premium.
 - Sembunyikan Keyboard Mencurigakan
 - Nilai Keyboard Default Virtual
 - Dan Banyak Fitur Lainnya
+
+Untuk menyembunyikan aplikasi dari aplikasi lain, gunakan HMA-OSS bersama HideMyAndroid.
 
 ### Gratis vs Premium
 
@@ -518,18 +544,20 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 | Sembunyikan pengidentifikasi perangkat                 | Sebagian |        Penuh         |
 | Perlindungan tingkat native (C/C++)                    | Sebagian |          ✅          |
 | Pencadangan & pemulihan data aplikasi                  |    ✅    |          ✅          |
+| Cadangan & pemulihan otomatis per profil               |    ✅    |          ✅          |
 | Proxy per profil (HTTP / SOCKS)                        |    ✅    |          ✅          |
+| Proxy tersimpan (pakai ulang di beberapa profil)       |    ✅    |          ✅          |
 | Sembunyikan VPN aktif dari aplikasi                    |    ✅    |          ✅          |
 | Memalsukan Wi-Fi SSID/BSSID                            |    ✅    |          ✅          |
 | Sembunyikan status Opsi Pengembang                     |    ✅    |          ✅          |
 | Memalsukan installer sebagai Google Play               |    ✅    |          ✅          |
-| Sembunyikan daftar aplikasi terpasang                  |    ✅    |          ✅          |
 | Sembunyikan keyboard mencurigakan dari daftar keyboard aktif |    ✅    |          ✅          |
 | Pemalsuan nilai keyboard default virtual               |    ✅    |          ✅          |
 | Simulasi Perangkat                                     |    ✅    |          ✅          |
-| Hide My Emulator (untuk emulator)                      |  Add-on  |        Add-on        |
-| Hide My Contacts (kontak, log panggilan, kalender)     |  Add-on  |        Add-on        |
+| Hide My Emulator (untuk emulator)                      |  Addon  |        Addon        |
+| Hide My Contacts (kontak, log panggilan, kalender, SMS) |  Addon  |        Addon        |
 | Sembunyikan koneksi proxy aktif dari aplikasi          |          |          ✅          |
+| Aturan domain (proxy atau langsung per domain)         |          |          ✅          |
 | Sembunyikan Root                                       |          |          ✅          |
 | Sembunyikan LSPosed                                    |          |          ✅          |
 | Sidik Jari Browser                                     |          |          ✅          |
@@ -554,9 +582,9 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 | Simulasikan data barometer (tekanan udara)             |          |          ✅          |
 | Daftar sensor sesuai perangkat yang disimulasikan      |          |          ✅          |
 | Memalsukan waktu aktif perangkat                       |          |          ✅          |
-| Mode Headless (Mode Pengembang)                        |          |          ✅          |
+| Mode Headless (kontrol via ADB)                        |          |          ✅          |
 | Cadangkan & pulihkan semua profil dan data aplikasi (ZIP) |          |          ✅          |
-| Cloud Profiles (pindahkan profil antar ponsel)         |          |        Add-on        |
+| Cloud Profiles (pindahkan profil antar ponsel)         |          |        Addon        |
 
 Hook lokasi, lokal, dan zona waktu berlaku ketika proxy menyediakan informasi geo — atau dari lokasi kustom yang Anda tetapkan sendiri, tanpa memerlukan proxy.
 
@@ -604,6 +632,7 @@ Installation Guide: https://www.hidemyandroid.com/hi-latn/how-to-install/
 - Android 9.0+ (Pie ya naya)
 - Rooted Android device
 - Sahi se kaam karta hua Xposed/LSPosed environment
+- NeoZygisk aur Vector zaroori hain, Proteus optional hai (kuch features ko iski zaroorat hoti hai).
 - Agar aap Xposed modules se familiar nahi hain, to yeh project aapke setup ke liye sahi nahi ho sakta.
 
 ### Yeh kaise kaam karta hai
@@ -627,7 +656,7 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 - Aas-paas ke Bluetooth Devices spoof karein
 - LAN Scan block karein
 - Developer Mode chhupayein
-- Headless Mode (Developer Mode)
+- Headless Mode (ADB se control)
 - Play Store Installation spoof karein
 - IP ke hisaab se Timezone spoof karein
 - IP ke hisaab se Region spoof karein
@@ -635,7 +664,6 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 - App Identity spoof karein
 - Alag-alag Account Environment
 - Gmail Accounts spoof karein (har profile ke liye alag)
-- Installed Apps chhupayein
 - Real lagne wala Sensor Data: accelerometer, gyroscope, compass aur motion fusion sensors sab ek hi simulated motion model se aate hain, jabki compass, barometer aur light sensor profile ki location, altitude aur local time ko follow karte hain, isliye sensors ke beech cross-checks consistent rehte hain.
   - Magnetometer: profile location aur device orientation se match karta compass field simulate karta hai.
   - Motion fusion sensors: gravity, linear acceleration, rotation vector aur orientation ko simulated motion ke saath consistent rakhta hai.
@@ -643,16 +671,21 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
   - Sensor list: sensor list aur har sensor ka name, vendor, range aur resolution simulated device se match karta hai.
 - Device Uptime spoof karein
 - Device Simulation
-- Hide My Emulator (add-on): HideMyAndroid ko Android emulator par chala rahe hain? Target apps ko emulator ki jagah asli phone dikhta hai
-- Hide My Contacts (add-on): Apne asli contacts, call log aur calendar ko profile ke apps se door rakhein. Har profile unhe ya to kuch bhi nahi dikhata, ya apna khud ka realistic set: profile ke desh ke naam aur phone numbers, din-ba-din badhti call history, aur rozmarra ke calendar events. Aapka asli data phone par jaisa hai waisa hi rehta hai, aur apps jo kuch likhte hain woh us tak nahi pahunchta. Add-on ke roop mein available; Free account ke saath kaam karta hai.
-- Alag storage: Har profile ko uska apna alag storage dein. Profile ke apps apni photos, downloads aur baaki files wahin rakhte hain, aur unhein doosre profiles ki files ya aapki asli files nahi dikhtin. Aapki asli files jaisi hain waisi rehti hain. Premium feature; Android 11 ya usse naya aur Proteus v1.1 ya usse naya zaroori hai.
+- Hide My Emulator (addon): HideMyAndroid ko Android emulator par chala rahe hain? Target apps ko emulator ki jagah asli phone dikhta hai
+- Hide My Contacts (addon): Apne asli contacts, call log, calendar aur SMS ko profile ke apps se door rakhein. Har profile unhe ya to kuch bhi nahi dikhata, ya apna khud ka realistic set: profile ke desh ke naam aur phone numbers, din-ba-din badhti call history, aur rozmarra ke calendar events. Aapka asli data phone par jaisa hai waisa hi rehta hai, aur apps jo kuch likhte hain woh us tak nahi pahunchta. Addon ke roop mein available; Free account ke saath kaam karta hai.
+- Alag storage: Har profile ko uska apna alag storage dein. Profile ke apps apni photos, downloads aur baaki files wahin rakhte hain, aur unhein doosre profiles ki files ya aapki asli files nahi dikhtin. Aapki asli files jaisi hain waisi rehti hain. Premium feature; Android 11 ya usse naya aur Proteus module zaroori hai.
 - Profile-Based System
 - App data ka Backup aur Restore
-- Cloud Profiles (Premium add-on): profiles ko phones ke beech le jayein. Kuch ya saare profiles ka, unke saved app data ke saath, cloud par backup lein. Upload se pehle yeh aapke phone par hi aapke apne password se encrypt hota hai, phir aap ise apne doosre phones par restore kar sakte hain
+- Auto backup aur restore: Profile ke liye on karein: profile chhodte samay uske apps ka backup ho jaata hai aur wapas aane par restore, taaki har profile ka apna data zyaadatar apps ke liye bana rahe.
+- Cloud Profiles (Premium addon): profiles ko phones ke beech le jayein. Kuch ya saare profiles ka, unke saved app data ke saath, cloud par backup lein. Upload se pehle yeh aapke phone par hi aapke apne password se encrypt hota hai, phir aap ise apne doosre phones par restore kar sakte hain
 - Har Profile ka apna Proxy (HTTP / SOCKS): har profile apna independent proxy configuration use kar sakta hai
+- Saved proxies: Proxy ek baar save karein aur use kisi bhi profile mein dobara use karein. Saved proxy edit karne par use istemaal karne wale sabhi profiles update ho jaate hain.
+- Domain rules: Chunein ki kaun se domains aapke proxy se jaayenge aur kaun se seedhe connect honge. Rule sets kai profiles ke beech share ho sakte hain, aur connection log har connection dikhata hai. Premium feature.
 - Suspicious Keyboards chhupayein
 - Virtual Default Keyboard Value
 - Aur bhi bahut Features
+
+Apps ko doosre apps se chhupane ke liye HideMyAndroid ke saath HMA-OSS use karein.
 
 ### Free vs Premium
 
@@ -663,18 +696,20 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 | Device identifiers chhupayein                              | Partial  |          Full          |
 | Native-level (C/C++) protection                            | Partial  |           ✅           |
 | Profile data backup aur restore karein                     |    ✅    |           ✅           |
+| Har profile ke liye auto backup aur restore                |    ✅    |           ✅           |
 | Har profile ke liye proxy (HTTP / SOCKS)                   |    ✅    |           ✅           |
+| Saved proxies (ek proxy kai profiles mein)                 |    ✅    |           ✅           |
 | Apps se active VPN chhupayein                              |    ✅    |           ✅           |
 | Wi-Fi SSID/BSSID spoof karein                              |    ✅    |           ✅           |
 | Developer Options state chhupayein                         |    ✅    |           ✅           |
 | Installer ko Google Play jaisa spoof karein                |    ✅    |           ✅           |
-| Installed apps ki list chhupayein                          |    ✅    |           ✅           |
 | Suspicious keyboards chhupayein                            |    ✅    |           ✅           |
 | Virtual default keyboard value                             |    ✅    |           ✅           |
 | Device simulation                                          |    ✅    |           ✅           |
-| Hide My Emulator (emulators ke liye)                       |  Add-on  |         Add-on         |
-| Hide My Contacts (contacts, call log, calendar)            |  Add-on  |         Add-on         |
+| Hide My Emulator (emulators ke liye)                       |  Addon  |         Addon         |
+| Hide My Contacts (contacts, call log, calendar, SMS)       |  Addon  |         Addon         |
 | Apps se active proxy connection chhupayein                 |          |           ✅           |
+| Domain rules (har domain ke liye proxy ya direct)          |          |           ✅           |
 | Root chhupayein                                            |          |           ✅           |
 | LSPosed chhupayein                                         |          |           ✅           |
 | Browser Fingerprint                                        |          |           ✅           |
@@ -701,7 +736,7 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 | Device uptime spoof karein                                 |          |           ✅           |
 | Headless Mode (ADB se control)                             |          |           ✅           |
 | Saare profiles aur app data ka backup aur restore (ZIP)    |          |           ✅           |
-| Cloud Profiles (profiles ko phones ke beech le jayein)     |          |         Add-on         |
+| Cloud Profiles (profiles ko phones ke beech le jayein)     |          |         Addon         |
 
 Location, locale aur timezone hooks tab apply hote hain jab proxy geo info deta ho — ya phir aapki khud set ki hui custom location se, bina kisi proxy ke.
 
@@ -749,6 +784,7 @@ Guide d'installation : https://www.hidemyandroid.com/fr/how-to-install/
 - Android 9.0+ (Pie ou plus récent)
 - Appareil Android rooté
 - Environnement Xposed/LSPosed fonctionnel
+- NeoZygisk et Vector sont obligatoires, Proteus est facultatif (certaines fonctions en ont besoin).
 - Si vous ne connaissez pas les modules Xposed, ce projet risque de ne pas convenir à votre configuration.
 
 ### Fonctionnement
@@ -772,7 +808,7 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 - Falsifier les appareils Bluetooth à proximité
 - Bloquer le scan du réseau local
 - Masquer le mode développeur
-- Mode headless (mode développeur)
+- Mode headless (contrôle via ADB)
 - Falsifier l'installation via le Play Store
 - Fuseau horaire basé sur l'IP
 - Région basée sur l'IP
@@ -780,7 +816,6 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 - Falsifier l'identité des applications
 - Environnement de comptes isolé
 - Falsifier les comptes Gmail (séparément pour chaque profil)
-- Masquer les applications installées
 - Données de capteurs réalistes : l'accéléromètre, le gyroscope, la boussole et les capteurs de mouvement fusionnés proviennent tous d'un même modèle de mouvement simulé, tandis que la boussole, le baromètre et le capteur de luminosité suivent la position, l'altitude et l'heure locale du profil, afin que les vérifications croisées entre capteurs restent cohérentes.
   - Magnétomètre : simule un champ magnétique de boussole correspondant à la position du profil et à l'orientation de l'appareil.
   - Capteurs de mouvement fusionnés : garde la gravité, l'accélération linéaire, le vecteur de rotation et l'orientation cohérents avec le mouvement simulé.
@@ -788,16 +823,21 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
   - Liste des capteurs : aligne la liste des capteurs ainsi que le nom, le fabricant, la plage et la résolution de chaque capteur sur l'appareil simulé.
 - Falsifier la durée de fonctionnement
 - Simulation d'appareil
-- Hide My Emulator (module) : vous utilisez HideMyAndroid sur un émulateur Android ? Les applications ciblées voient un vrai téléphone au lieu d'un émulateur
-- Hide My Contacts (module) : Gardez vos vrais contacts, votre journal d'appels et votre agenda hors de portée des applications d'un profil. Chaque profil leur montre soit rien du tout, soit son propre jeu de données réaliste : des noms et numéros de téléphone du pays du profil, un historique d'appels qui s'étoffe jour après jour et des événements d'agenda du quotidien. Vos vraies données restent intactes sur le téléphone, et rien de ce que les applications écrivent ne les atteint. Disponible en tant que module ; fonctionne avec un compte Free.
-- Stockage séparé : Donnez à chaque profil son propre stockage. Les applications du profil y conservent leurs photos, téléchargements et autres fichiers, et ne voient plus les fichiers de vos autres profils ni vos vrais fichiers. Vos vrais fichiers restent intacts. Fonction Premium ; nécessite Android 11 ou plus récent et Proteus v1.1 ou plus récent.
+- Hide My Emulator (add-on) : vous utilisez HideMyAndroid sur un émulateur Android ? Les applications ciblées voient un vrai téléphone au lieu d'un émulateur
+- Hide My Contacts (add-on) : Gardez vos vrais contacts, votre journal d'appels, votre agenda et vos SMS hors de portée des applications d'un profil. Chaque profil leur montre soit rien du tout, soit son propre jeu de données réaliste : des noms et numéros de téléphone du pays du profil, un historique d'appels qui s'étoffe jour après jour et des événements d'agenda du quotidien. Vos vraies données restent intactes sur le téléphone, et rien de ce que les applications écrivent ne les atteint. Disponible en tant qu'add-on ; fonctionne avec un compte gratuit.
+- Stockage séparé : Donnez à chaque profil son propre stockage. Les applications du profil y conservent leurs photos, téléchargements et autres fichiers, et ne voient plus les fichiers de vos autres profils ni vos vrais fichiers. Vos vrais fichiers restent intacts. Fonction Premium ; nécessite Android 11 ou plus récent et le module Proteus.
 - Système basé sur les profils
 - Sauvegarde et restauration des données d'applications
-- Cloud Profiles (module Premium) : déplacez vos profils d'un téléphone à l'autre. Sauvegardez dans le cloud certains ou tous vos profils, y compris les données d'applications enregistrées, chiffrés sur votre téléphone avec votre propre mot de passe avant l'envoi, puis restaurez-les sur vos autres téléphones
+- Sauvegarde et restauration automatiques : Activez-la pour un profil : ses applications sont sauvegardées quand vous le quittez et restaurées quand vous y revenez, si bien que chaque profil garde ses propres données pour la plupart des applications.
+- Cloud Profiles (add-on Premium) : déplacez vos profils d'un téléphone à l'autre. Sauvegardez dans le cloud certains ou tous vos profils, y compris les données d'applications enregistrées, chiffrés sur votre téléphone avec votre propre mot de passe avant l'envoi, puis restaurez-les sur vos autres téléphones
 - Proxy par profil (HTTP / SOCKS) : chaque profil peut utiliser sa propre configuration de proxy indépendante
+- Proxys enregistrés : Enregistrez un proxy une fois et réutilisez-le dans n'importe quel profil. Modifier un proxy enregistré met à jour tous les profils qui l'utilisent.
+- Règles de domaines : Choisissez quels domaines passent par votre proxy et lesquels se connectent directement. Les jeux de règles se partagent entre profils, et un journal des connexions affiche chaque connexion. Fonction Premium.
 - Masquer les claviers suspects
 - Valeur de clavier par défaut virtuelle
 - Et bien plus encore
+
+Pour masquer des applications aux autres applications, utilisez HMA-OSS avec HideMyAndroid.
 
 ### Free ou Premium
 
@@ -808,18 +848,20 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 | Masquer les identifiants de l'appareil                     | Partiel  |       Complet        |
 | Protection au niveau natif (C/C++)                         | Partiel  |          ✅          |
 | Sauvegarder et restaurer les données des profils           |    ✅    |          ✅          |
+| Sauvegarde et restauration automatiques par profil         |    ✅    |          ✅          |
 | Proxy par profil (HTTP / SOCKS)                            |    ✅    |          ✅          |
+| Proxys enregistrés (réutilisables d'un profil à l'autre)   |    ✅    |          ✅          |
 | Masquer le VPN actif aux applications                      |    ✅    |          ✅          |
 | Falsifier le SSID/BSSID Wi-Fi                              |    ✅    |          ✅          |
 | Masquer l'état des options pour les développeurs           |    ✅    |          ✅          |
 | Faire passer l'installateur pour Google Play               |    ✅    |          ✅          |
-| Masquer la liste des applications installées               |    ✅    |          ✅          |
 | Masquer les claviers suspects                              |    ✅    |          ✅          |
 | Valeur de clavier par défaut virtuelle                     |    ✅    |          ✅          |
 | Simulation d'appareil                                      |    ✅    |          ✅          |
-| Hide My Emulator (pour émulateurs)                         |  Module  |        Module        |
-| Hide My Contacts (contacts, journal d'appels, agenda)      |  Module  |        Module        |
+| Hide My Emulator (pour émulateurs)                         |  Add-on  |        Add-on        |
+| Hide My Contacts (contacts, journal d'appels, agenda, SMS) |  Add-on  |        Add-on        |
 | Masquer la connexion proxy active aux applications         |          |          ✅          |
+| Règles de domaines (proxy ou connexion directe par domaine) |          |          ✅          |
 | Masquer le root                                            |          |          ✅          |
 | Masquer LSPosed                                            |          |          ✅          |
 | Empreinte de navigateur                                    |          |          ✅          |
@@ -846,7 +888,7 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 | Falsifier la durée de fonctionnement de l'appareil         |          |          ✅          |
 | Mode headless (contrôle via ADB)                           |          |          ✅          |
 | Sauvegarder et restaurer tous les profils et données d'applications (ZIP) |          |          ✅          |
-| Cloud Profiles (déplacer vos profils d'un téléphone à l'autre) |          |        Module        |
+| Cloud Profiles (déplacer vos profils d'un téléphone à l'autre) |          |        Add-on        |
 
 Les hooks de position, de paramètres régionaux et de fuseau horaire s'appliquent lorsqu'un proxy fournit des informations de géolocalisation — ou à partir d'une position personnalisée que vous définissez vous-même, sans proxy.
 
