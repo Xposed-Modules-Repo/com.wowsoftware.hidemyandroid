@@ -66,6 +66,9 @@ When a target app requests identifiers or environment signals, HideMyAndroid int
 - Hide My Emulator (add-on): running HideMyAndroid on an Android emulator? Target apps see a real phone instead
 - Hide My Contacts (add-on): Keep your real contacts, call log, calendar and SMS away from the apps in a profile. Each profile shows them either nothing at all, or its own realistic set: names and phone numbers from the profile's country, a call history that grows day by day, and everyday calendar events. Your real data stays on the phone untouched, and nothing the apps write reaches it. Available as an add-on; works with a Free account.
 - Separate storage: Give each profile its own storage. Apps in the profile keep their photos, downloads and other files there, and no longer see files from your other profiles or your real files. Your real files stay untouched. Premium; needs Android 11 or newer and the Proteus module.
+- Import and export files: Copy photos, videos and documents into a profile's own storage, or out of it. Works with Separate storage. Premium; needs Android 11 or newer and the Proteus module.
+- Separate clipboard: Apps in a profile copy and paste only among themselves. What you copy in other apps stays out of the profile. Premium.
+- Remove photo metadata: Apps in a profile get the JPEG photos you pick or import without camera, location and capture time. Other file types and your originals are not changed. Premium.
 - Profile-Based System
 - Backup & Restore app's data
 - Auto backup & restore: Turn it on for a profile and its apps are backed up when you switch away from it and restored when you switch back, so each profile keeps its own data for most apps.
@@ -118,6 +121,9 @@ To hide apps from other apps, use HMA-OSS alongside HideMyAndroid.
 | Virtual Gmail accounts per profile                |          |           ✅           |
 | Virtual account isolation per profile             |          |           ✅           |
 | Separate storage per profile (Android 11+)        |          |           ✅           |
+| Import and export files (Android 11+)             |          |           ✅           |
+| Separate clipboard per profile                    |          |           ✅           |
+| Remove photo metadata (JPEG)                      |          |           ✅           |
 | Simulate accelerometer sensor data                |          |           ✅           |
 | Simulate gyroscope sensor data                    |          |           ✅           |
 | Simulate light sensor data                        |          |           ✅           |
@@ -218,6 +224,9 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 - Hide My Emulator（附加组件）：在 Android 模拟器上运行 HideMyAndroid？让目标应用看到真机而不是模拟器
 - Hide My Contacts（附加组件）：让配置文件中的应用接触不到您真实的联系人、通话记录、日历和短信。每个配置文件向这些应用显示的要么是一片空白，要么是它自己的一套逼真数据：来自配置文件所在国家的姓名和电话号码、逐日增长的通话记录，以及日常的日历事件。您的真实数据原封不动地保留在手机上，应用写入的任何内容都不会进入其中。以附加组件形式提供；免费账号即可使用。
 - 独立存储：为每个配置文件提供独立的存储空间。配置文件中的应用会把照片、下载内容和其他文件保存在其中，不再看到其他配置文件的文件或您的真实文件。您的真实文件不受影响。Premium 功能；需要 Android 11 及以上版本和 Proteus 模块。
+- 导入和导出文件：可将照片、视频和文档复制到配置文件自己的存储空间，也可以从中复制出来。需配合独立存储使用。Premium 功能；需要 Android 11 及以上版本和 Proteus 模块。
+- 独立剪贴板：配置文件中的应用只能在彼此之间复制和粘贴。您在其他应用中复制的内容不会进入配置文件。Premium 功能。
+- 移除照片元数据：您选取或导入的 JPEG 照片交给配置文件中的应用时，不含相机信息、位置和拍摄时间。其他类型的文件和您的原始照片不会改变。Premium 功能。
 - 基于配置文件的系统
 - 备份与恢复应用数据
 - 自动备份与恢复：为配置文件开启后，切换离开时会备份其应用，切换回来时恢复，让每个配置文件为大多数应用保留各自的数据。
@@ -270,6 +279,9 @@ Web 应用 / 控制台: https://app.hidemyandroid.com
 | 每个配置文件使用虚拟 Gmail 账号                    |        |       ✅       |
 | 每个配置文件的虚拟账号隔离                         |        |       ✅       |
 | 每个配置文件的独立存储（Android 11+）              |        |       ✅       |
+| 导入和导出文件（Android 11+）                      |        |       ✅       |
+| 每个配置文件的独立剪贴板                           |        |       ✅       |
+| 移除照片元数据（JPEG）                             |        |       ✅       |
 | 模拟加速度传感器数据                               |        |       ✅       |
 | 模拟陀螺仪传感器数据                               |        |       ✅       |
 | 模拟光线传感器数据                                |        |       ✅       |
@@ -370,6 +382,9 @@ HideMyAndroid — это модуль Android, ориентированный н
 - Hide My Emulator (дополнение): запускаете HideMyAndroid на Android-эмуляторе? Целевые приложения видят настоящий телефон вместо эмулятора
 - Hide My Contacts (дополнение): Держите настоящие контакты, журнал звонков, календарь и SMS подальше от приложений в профиле. Каждый профиль показывает им либо ничего, либо собственный реалистичный набор: имена и номера телефонов из страны профиля, историю звонков, которая пополняется день за днём, и обычные события календаря. Ваши настоящие данные остаются на телефоне нетронутыми, и ничто из того, что записывают приложения, в них не попадает. Доступно как дополнение; работает с бесплатным аккаунтом.
 - Отдельное хранилище: Дайте каждому профилю собственное хранилище. Приложения профиля хранят в нём фото, загрузки и другие файлы и больше не видят файлы других профилей и ваши настоящие файлы. Ваши настоящие файлы остаются нетронутыми. Доступно в Premium; требуется Android 11 или новее и модуль Proteus.
+- Импорт и экспорт файлов: Копируйте фото, видео и документы в собственное хранилище профиля и из него. Работает с функцией «Отдельное хранилище». Доступно в Premium; требуется Android 11 или новее и модуль Proteus.
+- Отдельный буфер обмена: Приложения в профиле копируют и вставляют данные только между собой. То, что вы копируете в других приложениях, не попадает в профиль. Доступно в Premium.
+- Удалять метаданные фото: Приложения в профиле получают выбранные или импортированные вами фото JPEG без данных о камере, местоположении и времени съёмки. Файлы других типов и ваши оригиналы не меняются. Доступно в Premium.
 - Система на основе профилей
 - Резервное копирование и восстановление данных приложений
 - Автоматическое резервное копирование и восстановление: Включите его для профиля: приложения профиля сохраняются в резервную копию, когда вы уходите из него, и восстанавливаются, когда вы возвращаетесь. Так у каждого профиля остаются свои данные для большинства приложений.
@@ -422,6 +437,9 @@ HideMyAndroid — это модуль Android, ориентированный н
 | Виртуальные аккаунты Gmail для каждого профиля                    |           |         ✅         |
 | Изоляция виртуальных аккаунтов для каждого профиля                |           |         ✅         |
 | Отдельное хранилище для каждого профиля (Android 11+)             |           |         ✅         |
+| Импорт и экспорт файлов (Android 11+)                             |           |         ✅         |
+| Отдельный буфер обмена для каждого профиля                        |           |         ✅         |
+| Удалять метаданные фото (JPEG)                                    |           |         ✅         |
 | Симуляция данных акселерометра                                    |           |         ✅         |
 | Симуляция данных гироскопа                                        |           |         ✅         |
 | Симуляция данных датчика освещённости                             |           |         ✅         |
@@ -522,6 +540,9 @@ Ketika aplikasi target meminta identifier atau sinyal lingkungan, HideMyAndroid 
 - Hide My Emulator (addon): menjalankan HideMyAndroid di emulator Android? Aplikasi target melihat ponsel asli, bukan emulator
 - Hide My Contacts (addon): Jauhkan kontak, log panggilan, kalender, dan SMS asli Anda dari aplikasi di dalam profil. Setiap profil menampilkan kepada aplikasi tersebut kosong sama sekali, atau kumpulan data realistisnya sendiri: nama dan nomor telepon dari negara profil, riwayat panggilan yang bertambah hari demi hari, dan acara kalender sehari-hari. Data asli Anda tetap utuh di ponsel, dan apa pun yang ditulis aplikasi tidak pernah sampai ke data tersebut. Tersedia sebagai addon; berfungsi dengan akun gratis.
 - Penyimpanan terpisah: Berikan setiap profil penyimpanannya sendiri. Aplikasi di dalam profil menyimpan foto, unduhan, dan file lainnya di sana, dan tidak lagi melihat file dari profil lain atau file asli Anda. File asli Anda tetap utuh. Fitur Premium; memerlukan Android 11 ke atas dan modul Proteus.
+- Impor dan ekspor file: Salin foto, video, dan dokumen ke penyimpanan milik profil, atau keluar darinya. Berfungsi bersama Penyimpanan terpisah. Fitur Premium; memerlukan Android 11 ke atas dan modul Proteus.
+- Clipboard terpisah: Aplikasi di dalam profil hanya bisa menyalin dan menempel di antara mereka sendiri. Apa yang Anda salin di aplikasi lain tidak masuk ke profil. Fitur Premium.
+- Hapus metadata foto: Aplikasi di dalam profil menerima foto JPEG yang Anda pilih atau impor, tanpa data kamera, lokasi, dan waktu pengambilan. Jenis file lain dan foto asli Anda tidak diubah. Fitur Premium.
 - Sistem Berbasis Profil
 - Pencadangan & Pemulihan data aplikasi
 - Cadangan & pemulihan otomatis: Aktifkan untuk sebuah profil: aplikasinya dicadangkan saat Anda beralih dari profil itu dan dipulihkan saat Anda kembali, sehingga setiap profil menyimpan datanya sendiri untuk sebagian besar aplikasi.
@@ -574,6 +595,9 @@ Untuk menyembunyikan aplikasi dari aplikasi lain, gunakan HMA-OSS bersama HideMy
 | Akun Gmail virtual per profil                          |          |          ✅          |
 | Isolasi akun virtual per profil                        |          |          ✅          |
 | Penyimpanan terpisah untuk setiap profil (Android 11+) |          |          ✅          |
+| Impor dan ekspor file (Android 11+)                    |          |          ✅          |
+| Clipboard terpisah untuk setiap profil                 |          |          ✅          |
+| Hapus metadata foto (JPEG)                             |          |          ✅          |
 | Simulasikan data sensor akselerometer                  |          |          ✅          |
 | Simulasikan data sensor giroskop                       |          |          ✅          |
 | Simulasikan data sensor cahaya                         |          |          ✅          |
@@ -674,6 +698,9 @@ Jab koi target app identifiers ya environment signals maangta hai, HideMyAndroid
 - Hide My Emulator (addon): HideMyAndroid ko Android emulator par chala rahe hain? Target apps ko emulator ki jagah asli phone dikhta hai
 - Hide My Contacts (addon): Apne asli contacts, call log, calendar aur SMS ko profile ke apps se door rakhein. Har profile unhe ya to kuch bhi nahi dikhata, ya apna khud ka realistic set: profile ke desh ke naam aur phone numbers, din-ba-din badhti call history, aur rozmarra ke calendar events. Aapka asli data phone par jaisa hai waisa hi rehta hai, aur apps jo kuch likhte hain woh us tak nahi pahunchta. Addon ke roop mein available; Free account ke saath kaam karta hai.
 - Alag storage: Har profile ko uska apna alag storage dein. Profile ke apps apni photos, downloads aur baaki files wahin rakhte hain, aur unhein doosre profiles ki files ya aapki asli files nahi dikhtin. Aapki asli files jaisi hain waisi rehti hain. Premium feature; Android 11 ya usse naya aur Proteus module zaroori hai.
+- Files import aur export karein: Photos, videos aur documents ko profile ke apne storage mein copy karein, ya wahan se bahar nikaalein. Alag storage ke saath kaam karta hai. Premium feature; Android 11 ya usse naya aur Proteus module zaroori hai.
+- Alag clipboard: Profile ke apps sirf aapas mein copy aur paste kar sakte hain. Doosre apps mein aap jo copy karte hain, woh profile mein nahi aata. Premium feature.
+- Photo metadata hatayein: Aapki chuni ya import ki hui JPEG photos profile ke apps ko camera ki jaankari, location aur photo lene ke samay ke bina milti hain. Baaki file types aur aapki asli photos mein koi badlaav nahi hota. Premium feature.
 - Profile-Based System
 - App data ka Backup aur Restore
 - Auto backup aur restore: Profile ke liye on karein: profile chhodte samay uske apps ka backup ho jaata hai aur wapas aane par restore, taaki har profile ka apna data zyaadatar apps ke liye bana rahe.
@@ -726,6 +753,9 @@ Apps ko doosre apps se chhupane ke liye HideMyAndroid ke saath HMA-OSS use karei
 | Gmail Accounts spoof karein                                |          |           ✅           |
 | Har profile ke liye virtual account isolation              |          |           ✅           |
 | Har profile ke liye Alag storage (Android 11+)             |          |           ✅           |
+| Files import aur export karein (Android 11+)               |          |           ✅           |
+| Har profile ke liye Alag clipboard                         |          |           ✅           |
+| Photo metadata hatayein (JPEG)                             |          |           ✅           |
 | Accelerometer sensor data simulate karein                  |          |           ✅           |
 | Gyroscope sensor data simulate karein                      |          |           ✅           |
 | Light sensor data simulate karein                          |          |           ✅           |
@@ -826,6 +856,9 @@ Lorsqu'une application ciblée demande des identifiants ou des signaux d'environ
 - Hide My Emulator (add-on) : vous utilisez HideMyAndroid sur un émulateur Android ? Les applications ciblées voient un vrai téléphone au lieu d'un émulateur
 - Hide My Contacts (add-on) : Gardez vos vrais contacts, votre journal d'appels, votre agenda et vos SMS hors de portée des applications d'un profil. Chaque profil leur montre soit rien du tout, soit son propre jeu de données réaliste : des noms et numéros de téléphone du pays du profil, un historique d'appels qui s'étoffe jour après jour et des événements d'agenda du quotidien. Vos vraies données restent intactes sur le téléphone, et rien de ce que les applications écrivent ne les atteint. Disponible en tant qu'add-on ; fonctionne avec un compte gratuit.
 - Stockage séparé : Donnez à chaque profil son propre stockage. Les applications du profil y conservent leurs photos, téléchargements et autres fichiers, et ne voient plus les fichiers de vos autres profils ni vos vrais fichiers. Vos vrais fichiers restent intacts. Fonction Premium ; nécessite Android 11 ou plus récent et le module Proteus.
+- Importer et exporter des fichiers : Copiez des photos, des vidéos et des documents dans le stockage propre à un profil, ou hors de celui-ci. Fonctionne avec l'option Stockage séparé. Fonction Premium ; nécessite Android 11 ou plus récent et le module Proteus.
+- Presse-papiers séparé : Les applications d'un profil copient et collent uniquement entre elles. Ce que vous copiez dans d'autres applications n'entre pas dans le profil. Fonction Premium.
+- Supprimer les métadonnées des photos : Les applications d'un profil reçoivent les photos JPEG que vous choisissez ou importez, sans les données sur l'appareil photo, la position et l'heure de prise de vue. Les autres types de fichiers et vos originaux ne changent pas. Fonction Premium.
 - Système basé sur les profils
 - Sauvegarde et restauration des données d'applications
 - Sauvegarde et restauration automatiques : Activez-la pour un profil : ses applications sont sauvegardées quand vous le quittez et restaurées quand vous y revenez, si bien que chaque profil garde ses propres données pour la plupart des applications.
@@ -878,6 +911,9 @@ Pour masquer des applications aux autres applications, utilisez HMA-OSS avec Hid
 | Falsifier les comptes Gmail                                |          |          ✅          |
 | Isolation des comptes virtuels par profil                  |          |          ✅          |
 | Stockage séparé pour chaque profil (Android 11+)           |          |          ✅          |
+| Importer et exporter des fichiers (Android 11+)            |          |          ✅          |
+| Presse-papiers séparé pour chaque profil                   |          |          ✅          |
+| Supprimer les métadonnées des photos (JPEG)                |          |          ✅          |
 | Simuler les données de l'accéléromètre                     |          |          ✅          |
 | Simuler les données du gyroscope                           |          |          ✅          |
 | Simuler les données du capteur de luminosité               |          |          ✅          |
